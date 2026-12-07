@@ -1,0 +1,6 @@
+{
+  "name": "LinguaBridge",
+  "description": "HCI research PWA providing real-time multilingual classroom transcripts, live audio translation, vocabulary scaffolding, and cultural context aids for international students.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

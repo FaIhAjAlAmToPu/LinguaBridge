@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Authenticated teacher private account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Live classroom session created by an authenticated teacher and joined by students via classCode.",
+      "type": "object",
+      "properties": {
+        "classCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{6}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "teacherLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "teacherLanguageCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "teacherBackground": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "hostCountry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "courseDomain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "classCode",
+        "title",
+        "teacherUid",
+        "teacherName",
+        "teacherLanguage",
+        "hostCountry",
+        "courseDomain",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Private teacher profile documents restricted strictly to the owning authenticated user."
+    },
+    "/classrooms/{classCode}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Classroom session metadata indexed by 6-character classCode. Readable by exact classCode lookup; writable only by the owning authenticated teacher."
+    }
+  }
+}
